@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grace Day Care | A Safe, Loving & Learning Home Day Care</title>
+    <meta name="description" content="Discover Grace Day Care in Clifton Park, NY — a safe, loving home day care with playful early learning, daily routines, nutritious meals, and caring support. Call 518-694-2171.">
+    <meta name="theme-color" content="#FFFDF9">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Grace Day Care | Clifton Park, NY">
+    <meta property="og:description" content="A safe, loving and learning home day care in Clifton Park, NY. Now enrolling.">
     
     <!-- Google Fonts: Fredoka (playful rounded headings) & Nunito (friendly, legible body text) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,7 +152,7 @@
                 </a>
 
                 <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-brandPurple-100 text-brandPurple-700 hover:bg-brandPurple-200 transition-colors">
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-brandPurple-100 text-brandPurple-700 hover:bg-brandPurple-200 transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -298,6 +303,9 @@
                                 src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=80" 
                                 alt="Bright and colorful Grace Day Care playroom with wooden toys, rainbow decor, and child-sized tables" 
                                 class="w-full h-full object-cover"
+                                loading="eager"
+                                fetchpriority="high"
+                                decoding="async"
                                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/FFF9DB/6B3FA0?text=Bright+Rainbow+Playroom';"
                             />
                             <!-- Subtle warm overlay gradient at bottom -->
@@ -1039,7 +1047,9 @@
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
             mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
         });
 
         // Main View Tab Switcher ('home' vs 'contact')
@@ -1050,6 +1060,7 @@
             const navContact = document.getElementById('nav-tab-contact');
 
             mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
 
             if (tabName === 'contact') {
                 viewHome.classList.add('hidden');
